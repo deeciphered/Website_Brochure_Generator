@@ -1,0 +1,4 @@
+config.env
+
+# Cache files
+Utilities/__pycache__
