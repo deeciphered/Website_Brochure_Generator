@@ -1,0 +1,5 @@
+pytest
+pytest-cov
+
+# - pytest: Runs your automated tests.
+# - pytest-cov: Measures how much of your application code is covered by tests.

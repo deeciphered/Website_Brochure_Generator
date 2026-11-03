@@ -1,0 +1,4 @@
+openai # To call llama
+python-dotenv # For key
+requests # For making request to website
+beautifulsoup4 # For scrapping

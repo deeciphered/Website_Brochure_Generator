@@ -1,29 +1,22 @@
-# Website Scraper & AI Summarizer
+# AI-Powered Python Projects
 
-A Python tool that extracts text from websites and generates concise summaries using a locally running Llama model.
+A collection of two Python-based AI applications powered by locally running Llama 3.2 through Ollama.
 
-### Tech Stack
-- Python, Requests, BeautifulSoup4
-- Ollama, Llama 3.2 (3B)
-- OpenAI Python SDK
+## 1. AI-Powered Company Brochure Generator
+A tool that generates company brochures from a website URL. It scrapes website content and relevant links, extracts information about company culture, mission, careers, products, and more, then uses Llama 3.2 to generate a concise Markdown brochure.
 
-### How It Works
-1. Fetches website HTML using `requests`.
-2. Extracts readable text using BeautifulSoup.
-3. Removes irrelevant HTML elements.
-4. Summarizes the extracted content using Llama.
+**Tech Stack:** Python, Web Scraping, BeautifulSoup4, Ollama, Llama 3.2 (3B), OpenAI Python SDK
 
-### Usage
+## 2. Personal AI Tutor
+An interactive AI tutor that answers questions, explains technical concepts with real-world examples, and maintains conversation context using chat history.
 
-```python
-summary("https://docs.python.org/3/tutorial/")
-```
+**Tech Stack:** Python, Ollama, Llama 3.2 (3B), OpenAI Python SDK
 
-### Setup
+## Setup
 
 ```bash
-pip install requests beautifulsoup4 openai ipython
+pip install ollama openai python-dotenv requests beautifulsoup4
 ollama pull llama3.2:3b
 ```
 
-**Limitations:** Some websites block scrapers, require JavaScript rendering, or contain more content than the 10,000-character extraction limit.
+**Note:** Both applications use locally hosted Llama models through Ollama. Website extraction may be limited by scraping restrictions, JavaScript-rendered content, and input length limits.

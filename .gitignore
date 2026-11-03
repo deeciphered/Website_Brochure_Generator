@@ -1,4 +1,16 @@
+# Environment variables
 config.env
 
-# Cache files
-Utilities/__pycache__
+# Python cache -- This will apply to all cache
+__pycache__/ 
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Pytest
+.pytest_cache/
+
+# Coverage
+.coverage
+htmlcov/

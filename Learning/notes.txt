@@ -1,0 +1,183 @@
+# Project Structure & Testing Guide
+
+This guide covers the purpose of commonly used Python project files and directories, their importance, and the fundamentals of software testing.
+
+## 1. Understanding Project Files & Directories
+
+A well-structured project makes code easier to maintain, test, debug, and collaborate on.
+
+### `src/`
+Contains the main application source code. It keeps application logic separate from tests, configuration files, and other project resources.
+
+### `__init__.py`
+Marks a directory as a regular Python package, allowing its modules to be imported. It can also contain package initialization code.
+
+*Note: It is not always required in modern Python because namespace packages are supported.*
+
+### `tests/`
+Contains automated test files used to verify that different parts of the application behave as expected.
+
+Keeping tests separate from application code makes them easier to organize and maintain.
+
+### `conftest.py`
+A Pytest configuration file used to define shared fixtures, hooks, and test configurations.
+
+Fixtures defined here can be reused across multiple test files without importing them explicitly.
+
+### `.github/workflows/`
+Contains GitHub Actions workflow files that automate development tasks such as testing, building, and deployment.
+
+Common workflow files include:
+
+- **`ci.yml` (Continuous Integration):** Automatically runs tests, code quality checks, and other validations when code is pushed or a pull request is created.
+- **`cd.yml` (Continuous Deployment):** Automates the deployment process when specific conditions are met.
+
+These filenames are conventions. GitHub Actions accepts any `.yml` or `.yaml` filename in this directory.
+
+### `requirements.txt`
+Lists the Python packages required to run the application.
+
+These dependencies can be installed using:
+
+```bash
+pip install -r requirements.txt
+```
+
+### `requirements-dev.txt`
+Contains additional dependencies needed during development, such as:
+
+- Pytest for testing.
+- Ruff or Flake8 for linting.
+- Black for code formatting.
+
+Separating development dependencies from application dependencies keeps the production environment lightweight.
+
+### `pyproject.toml`
+A centralized configuration file for Python projects.
+
+It can store:
+- Project metadata and dependencies.
+- Build system configuration.
+- Pytest settings.
+- Linter and formatter configurations.
+
+It is commonly used to manage tools such as Ruff, Black, and Pytest.
+
+### `.gitignore`
+Specifies which files and directories Git should ignore while tracking changes.
+
+Common examples include:
+- Virtual environments (`.venv/`)
+- Environment variables (`.env`)
+- Python cache files (`__pycache__/`)
+- Compiled Python files (`*.pyc`)
+
+This prevents unnecessary or sensitive files from being committed to the repository.
+
+### `README.md`
+The primary documentation file of a project.
+
+It typically contains:
+- Project overview and objectives.
+- Features and technologies used.
+- Installation and setup instructions.
+- Usage instructions.
+- Project structure.
+- Testing instructions.
+
+---
+
+## 2. Understanding the AAA Testing Pattern
+
+AAA stands for **Arrange, Act, Assert**. It is a common pattern used to structure unit tests and make them easier to read and understand.
+
+### 1. Arrange
+Prepare the required inputs, dependencies, and initial conditions for the test.
+
+### 2. Act
+Execute the function or method being tested using the prepared inputs.
+
+### 3. Assert
+Verify that the actual output matches the expected result.
+
+### Example
+
+```python
+def add(a, b):
+    return a + b
+
+def test_add():
+    # Arrange
+    a = 5
+    b = 3
+
+    # Act
+    result = add(a, b)
+
+    # Assert
+    assert result == 8
+```
+
+In this example:
+- **Arrange:** Initialize `a` and `b`.
+- **Act:** Execute the `add()` function.
+- **Assert:** Check whether the returned result is `8`.
+
+---
+
+## 3. Types of Software Testing
+
+Software testing is categorized based on what is being tested and how much of the application is involved.
+
+### Unit Testing
+
+Tests individual functions, methods, or components independently.
+
+**Purpose:**
+- Verify individual pieces of application logic.
+- Identify bugs at an early stage.
+- Ensure functions produce the expected output.
+
+**Example:** Testing a function that calculates the total price of products.
+
+### Integration Testing
+
+Tests whether multiple components or modules work correctly together.
+
+**Purpose:**
+- Verify communication between different components.
+- Identify issues related to data exchange and dependencies.
+- Ensure integrated modules behave as expected.
+
+**Example:** Testing whether an API correctly communicates with a database and retrieves the requested data.
+
+### End-to-End (E2E) Testing
+
+Tests the complete application workflow from the user's perspective.
+
+**Purpose:**
+- Verify that the entire application works as expected.
+- Test interactions between different application layers.
+- Simulate real-world user workflows.
+
+**Example:** Testing the complete login process, from entering credentials to successfully accessing the dashboard.
+
+---
+
+## 4. Quick Summary
+
+- **Unit Testing:** Does an individual component work correctly?
+- **Integration Testing:** Do multiple components work correctly together?
+- **End-to-End Testing:** Does the complete application workflow work correctly?
+
+## 5. Key Takeaways
+
+1. Keep application code organized inside `src/`.
+2. Store automated test cases inside `tests/`.
+3. Use `conftest.py` to share reusable Pytest fixtures.
+4. Separate application dependencies from development dependencies.
+5. Use GitHub Actions to automate testing and deployment.
+6. Follow the AAA pattern to write structured and readable tests.
+7. Combine unit, integration, and E2E testing to improve application reliability.
+
+**Remember:** Good testing is not just about finding bugs. It is about making sure that changes to your application do not unexpectedly break existing functionality.
