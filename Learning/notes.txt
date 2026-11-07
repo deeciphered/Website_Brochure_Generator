@@ -181,3 +181,8 @@ Tests the complete application workflow from the user's perspective.
 7. Combine unit, integration, and E2E testing to improve application reliability.
 
 **Remember:** Good testing is not just about finding bugs. It is about making sure that changes to your application do not unexpectedly break existing functionality.
+
+Why separate functions?
+- If one scenario fails, you know exactly which behaviour broke.
+- You can run individual tests.
+- You can understand failures without investigating one giant test function.

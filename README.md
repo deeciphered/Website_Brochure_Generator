@@ -19,4 +19,10 @@ pip install ollama openai python-dotenv requests beautifulsoup4
 ollama pull llama3.2:3b
 ```
 
-**Note:** Both applications use locally hosted Llama models through Ollama. Website extraction may be limited by scraping restrictions, JavaScript-rendered content, and input length limits.
+## 3. Multi-Agent AI Conversation System
+
+A multi-agent conversation system where three LLMs (Flint, China, and Llama) interact and debate topics with distinct personalities. Uses a shared conversation history to maintain context and enables models hosted on OpenRouter and Ollama to exchange responses across multiple rounds.
+
+Tech Stack: Python, OpenRouter API, Ollama, Llama 3.2 (3B), OpenAI Python SDK
+
+**Note:** Applications use locally hosted Llama models through Ollama. Website extraction may be limited by scraping restrictions, JavaScript-rendered content, and input length limits.
