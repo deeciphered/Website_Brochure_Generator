@@ -186,3 +186,36 @@ Why separate functions?
 - If one scenario fails, you know exactly which behaviour broke.
 - You can run individual tests.
 - You can understand failures without investigating one giant test function.
+
+
+Gradio is a Python library that lets you create a simple web interface for your Python code, especially machine learning and AI models.
+Imagine you've built a machine learning model that predicts house prices.
+
+Normally, someone would need to run your Python code to use it. Not very user-friendly.
+
+With Gradio, you can create a website-like interface where:
+1. A user enters the house area.
+2. Selects the number of bedrooms.
+3. Clicks Predict.
+4. Your Python model displays the predicted price.
+All without the user needing to understand Python!
+
+- Chat Completions: A model that receives messages and returns a response.
+- Responses API: A more complete interface for building AI applications that can reason, use tools, handle different types of input, and maintain conversation context.
+
+2. The actual differences
+Feature	Chat Completions	Responses API
+Basic text generation	Yes	Yes
+Conversation messages	messages	input
+Output extraction	choices[0].message.content	output_text
+Conversation memory	Manage manually	Can use previous_response_id
+Custom function calling	Yes	Yes
+Built-in OpenAI tools	Limited	Yes
+Web search	Not natively	Built-in
+File search	Not natively	Built-in
+Code interpreter	Not natively	Built-in
+Computer use	Not natively	Built-in
+Multimodal inputs	Supported	Supported
+
+
+A callback is simply a function that you pass as an argument to another function, so it can be executed later.
