@@ -5,12 +5,3 @@ config.env
 __pycache__/ 
 *.pyc
 
-# Virtual environment
-.venv/
-
-# Pytest
-.pytest_cache/
-
-# Coverage
-.coverage
-htmlcov/
